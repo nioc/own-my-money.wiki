@@ -1,0 +1,1 @@
+[Installation](https://github.com/nioc/own-my-money/wiki/Installation)
