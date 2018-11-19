@@ -1,1 +1,2 @@
-[Installation](https://github.com/nioc/own-my-money/wiki/Installation)
+[[Installation|Installation]]
+[[System prerequisites|system-prerequisites]]
