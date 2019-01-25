@@ -7,7 +7,7 @@ Own-my-money needs some core components to works:
 * Curl for downloading application updates
 
 ````
-apt-get install apache2 php curl mariadb-server php-mysql php-xml php-curl
+apt-get install apache2 php curl mariadb-server php-mysql php-xml php-curl php-intl
 ````
 
 
