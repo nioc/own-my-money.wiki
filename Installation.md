@@ -3,6 +3,7 @@ There a three installation methods :
 * from [release archive](#installation-from-release-archive) (stablest and easier)
 * from [source code](#installation-from-source-code) (latest)
 
+Alternatively, application can be run under [Docker](#running-under-docker).
 
 ### Installation from automatic installer (recommended)
 * Install [[system prerequisites|system-prerequisites]]
@@ -136,3 +137,78 @@ There a three installation methods :
     ````
 
 * Complete the setup form in your browser `https://money.yourdomain.ltd/#/setup`
+
+
+### Running under Docker
+
+#### Setup
+
+Using Docker you do not have to install PHP, Apache or MariaDB on your server, only a Docker/Swarm engine
+
+Docker image contains Apache webserver with PHP exposing standard HTTP port (80), you should use a proxy like HAProxy or Traefik for SSL encryption
+
+* Create a `docker-compose-omm.yml` file:
+    ````yml
+    version: "3.4"
+
+    services:
+      own-my-money:
+        image: nioc/own-my-money:latest
+        ports:
+          - "80:80"
+        environment:
+          TZ: Europe/Paris
+          # API endpoint, if you use a proxy for SSL, set scheme to https
+          OMM_BASE_URI: http://money.yourdomain.ltd
+          # Database hostname
+          OMM_DB_HOST: db
+          # Database user and password
+          OMM_DB_USER: moneyuser
+          OMM_DB_PWD: moneypWd
+          # Database name
+          OMM_DB_NAME: money
+          # Set to 1 for sending mails
+          OMM_MAILER: 0
+          # Sender email address
+          OMM_MAIL_SENDER: money@yourdomain.ltd
+          # Hash used to sign user tokens
+          OMM_HASH_KEY: youSuperKeyWithSp€ç@l$
+          # Set to 1 after completing setup
+          OMM_SETUP: 0
+
+      # not required if you already have MariaDB/MySQL database
+      db:
+        image: mariadb:10
+        restart: always
+        ports:
+          - "3306:3306"
+        environment:
+          MYSQL_ROOT_PASSWORD: yourMariaAdminPwd
+        volumes:
+          # You can also use named volumes instead of mount host paths
+          - ../db:/var/lib/mysql
+    ````
+
+* Start container(s) with docker-compose or docker-stack
+    ````
+    docker-compose -f docker-compose-omm.yml -p own-my-money up
+    ````
+
+* Complete the setup form in your browser `https://money.yourdomain.ltd/#/setup`
+
+* Update the environment variable `OMM_SETUP` to `1` and restart Apache service:
+    ````
+    docker-compose -f docker-compose-omm.yml up -d own-my-money
+    ````
+
+#### Update image
+
+* Pull the latest image:
+    ````
+    docker pull nioc/own-my-money:latest
+    ````
+
+* Restart service:
+    ````
+    docker-compose -f docker-compose-omm.yml up -d own-my-money
+    ````
