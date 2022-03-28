@@ -173,8 +173,8 @@ Docker image contains Apache webserver with PHP exposing standard HTTP port (80)
           OMM_MAIL_SENDER: money@yourdomain.ltd
           # Hash used to sign user tokens
           OMM_HASH_KEY: youSuperKeyWithSp€ç@l$
-          # Set to 1 after completing setup
-          OMM_SETUP: 0
+          # Uncomment after completing setup
+          # OMM_SETUP: 1
 
       # not required if you already have MariaDB/MySQL database
       db:
@@ -196,7 +196,7 @@ Docker image contains Apache webserver with PHP exposing standard HTTP port (80)
 
 * Complete the setup form in your browser `https://money.yourdomain.ltd/#/setup`
 
-* Update the environment variable `OMM_SETUP` to `1` and restart Apache service:
+* Uncomment the environment variable `OMM_SETUP: 1` and restart Apache service:
     ````
     docker-compose -f docker-compose-omm.yml up -d own-my-money
     ````
